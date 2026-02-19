@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Helper</title>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'recipes:list' %}">Recipe Helper</a></h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

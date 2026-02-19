@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ recipe.name }}</h2>
+<p>{{ recipe.description }}</p>
+
+<form method="get">
+    <label for="servings">Number of servings:</label>
+    <input type="number" id="servings" name="servings" value="{{ servings }}" min="1">
+    <button type="submit">Adjust</button>
+</form>
+
+<h3>Ingredients for {{ servings }} serving{{ servings|pluralize }}</h3>
+<table border="1">
+    <tr>
+        <th>Ingredient</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+    </tr>
+    {% for ing in ingredients %}
+    <tr>
+        <td>{{ ing.name }}</td>
+        <td>{{ ing.quantity }}</td>
+        <td>{{ ing.unit }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'recipes:list' %}">Back to list</a>
+{% endblock %}
